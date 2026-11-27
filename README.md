@@ -1,62 +1,56 @@
-# TwinSeal
-TwinSeal: Patient-Guided Adaptive Authorization and Verifiable Privacy Exposure Accounting for Digital Health Twins
+# TwinSeal: Patient-Guided Adaptive Authorization and Verifiable Privacy Exposure Accounting for Digital Health Twins
 
-Research project: TwinSeal
-Research domain: Digital Health Twins · Privacy-Preserving AI · Cybersecurity · Adaptive Authorization · Verifiable Data Governance
-Project duration: 12 months
-Proposed funding: Open Science Foundation – Verifiable Privacy for Digital Health Twins (2026)
-
-1. Overview
+## Overview
 
 Personal digital health twins are creating new opportunities for personalized healthcare by integrating longitudinal health records, wearable-device measurements, physiological observations, medical histories, and AI-generated predictions. By continuously processing and updating personal health information, these systems can support health monitoring, personalized recommendations, risk prediction, and more informed healthcare decisions.
 
-However, the continuous collection, computation, derivation, and sharing of personal health information introduce fundamental privacy challenges. A patient's information may pass through multiple applications, computational services, AI models, and healthcare stakeholders. Even when individual disclosures are authorized, combining information released at different times can reveal sensitive attributes that were never explicitly disclosed. Furthermore, conventional access-control mechanisms provide limited support for preserving patient-defined privacy obligations across derived results or accounting for what individual recipients can infer from accumulated disclosures.
+However, the continuous collection, computation, derivation, and sharing of personal health information introduce several privacy challenges. A patient's information may pass through multiple applications, computational services, AI models, and healthcare stakeholders. Even when **individual disclosures are authorized, combining information released at different times can reveal sensitive attributes that were never meant to be disclosed**. Furthermore, conventional access-control mechanisms provide limited support for preserving patient-defined privacy obligations across derived results or accounting for what individual receivers can infer from accumulated disclosures.
 
-TwinSeal addresses this challenge by investigating a patient-centered framework for adaptive, verifiable, and lifetime privacy protection in personal digital health twins.
+TwinSeal addresses this challenge via a patient-centered framework for adaptive, verifiable, and lifetime privacy protection in personal digital health twins.
 
-The central research idea is to move beyond static access permissions and isolated data-protection decisions toward continuous privacy governance that follows personal health information throughout its lifecycle. TwinSeal combines cryptographic data provenance and authorization, a patient-guided adaptive AI authorization agent, and recipient-aware cumulative privacy exposure accounting. These mechanisms are complemented by verifiable evidence of authorized operations and information disclosures.
+The main research idea is to move beyond static access permissions and isolated data-protection decisions toward continuous privacy governance that follows personal health information throughout its lifecycle. TwinSeal combines cryptographic data provenance and authorization, a patient-guided adaptive AI authorization agent, and recipient-aware cumulative privacy exposure accounting. These mechanisms are complemented by verifiable evidence of authorized operations and information disclosures.
 
 The ultimate objective is to give individuals meaningful and persistent control over how their health information is accessed, processed, derived, and shared, while investigating the trade-off between privacy protection and the usefulness of personalized health intelligence.
 
-2. The Research Problem
+## The Research Problem
 
-Existing privacy and access-control approaches generally focus on whether a user or application is authorized to access a particular dataset or resource. However, personal digital health twins introduce a more complex situation in which information is continuously transformed and reused.
+Existing privacy and access-control approaches focus on whether a user or application is authorized to access a specific dataset or resource. However, personal digital health twins introduce a more complex situation in which information is continuously transformed and reused.
 
 TwinSeal investigates four interconnected research challenges.
 
-2.1 Privacy obligations across data derivation and reuse
+### Privacy obligations across data derivation and reuse
 
-Health information is rarely used only in its original form. A digital health twin may generate risk scores, predictions, behavioral indicators, health summaries, and other derived results. These outputs may subsequently be stored, shared, or processed independently of their original data.
+Health information is rarely used only in its original form. A digital health twin may generate risk scores, predictions, behavioral indicators, health summaries, and other derived results. These outputs may be stored, shared, or processed independently of their original data.
 
 Consequently, controlling access to the original records is insufficient if derived information can be reused without respecting the patient's original authorization and privacy conditions.
 
-A fundamental challenge is therefore to ensure that privacy policies, authorization conditions, and data provenance remain associated with information as it evolves through successive computational operations.
+Hence, a main challenge is to ensure that privacy policies, authorization conditions, and data provenance remain associated with information as it evolves through successive computational operations.
 
-2.2 Patient authorization at scale
+### Patient authorization at scale
 
 Patients should be able to decide how their personal health information is used. However, requiring explicit approval for every access request, computation, or disclosure is impractical.
 
-Moreover, patient preferences are not necessarily static. Individuals may approve certain uses, reject others, and change their decisions as their health circumstances, expectations, and understanding of privacy risks evolve.
+Moreover, patient preferences are not always static. Individuals may approve certain uses, reject others, and change their decisions as their health circumstances, expectations, and understanding of privacy risks evolve.
 
 The challenge is to provide adaptive authorization that learns individual preferences and reduces unnecessary intervention while preserving the patient's ultimate authority.
 
-2.3 Cumulative and recipient-dependent privacy exposure
+### Cumulative and recipient-dependent privacy exposure
 
 A disclosure that appears harmless in isolation may become sensitive when combined with previously disclosed information.
 
 For example, a recipient who already knows a patient's age range and activity patterns may infer additional health conditions from a subsequently disclosed prediction or health summary. Similarly, several individually low-risk disclosures may collectively reveal information that the patient never intended to share.
 
-The resulting exposure depends not only on the information being released but also on the recipient's prior knowledge, previously received information, and ability to combine different disclosures.
+The resulting exposure depends not only on the information being released but also on the receiver's previously received information and ability to combine different disclosures.
 
-TwinSeal therefore investigates privacy exposure as a cumulative and recipient-dependent phenomenon rather than treating every disclosure as an independent event.
+Hence, TwinSeal investigates privacy exposure as a cumulative and recipient-dependent phenomenon instead of treating every disclosure as an independent event.
 
-2.4 Verifiable privacy enforcement
+### Verifiable privacy enforcement
 
 Patients need more than a statement that their information is protected. They should be able to inspect which operations were authorized, what information was processed or disclosed, under which conditions, and how those actions affected their privacy exposure.
 
-This introduces a further challenge: providing verifiable evidence of authorization and information flows, including investigating how to establish that relevant operations and disclosures have not been silently omitted from the evidence presented to the patient.
+This introduces an additional challenge: providing verifiable evidence of authorization and information flows, including investigating how to establish that relevant operations and disclosures have not been silently omitted from the evidence presented to the patient.
 
-3. TwinSeal: Proposed Research Framework
+## Proposed Research Framework
 
 TwinSeal investigates four complementary mechanisms that jointly support patient-controlled privacy throughout the lifetime of a personal digital health twin.
 
