@@ -1,5 +1,11 @@
 # TwinSeal: Patient-Guided Adaptive Authorization and Verifiable Privacy Exposure Accounting for Digital Health Twins
 
+<p align="center">
+  <img src="docs/twinseal-architecture.png"
+       alt="TwinSeal Architecture"
+       width="100%">
+</p>
+
 ## Overview
 
 Personal digital health twins are creating new opportunities for personalized healthcare by integrating longitudinal health records, wearable-device measurements, physiological observations, medical histories, and AI-generated predictions. By continuously processing and updating personal health information, these systems can support health monitoring, personalized recommendations, risk prediction, and more informed healthcare decisions.
