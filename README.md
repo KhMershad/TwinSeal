@@ -18,7 +18,7 @@ Existing privacy and access-control approaches focus on whether a user or applic
 
 TwinSeal investigates four interconnected research challenges.
 
-### Privacy obligations across data derivation and reuse
+### 1. Privacy obligations across data derivation and reuse
 
 Health information is rarely used only in its original form. A digital health twin may generate risk scores, predictions, behavioral indicators, health summaries, and other derived results. These outputs may be stored, shared, or processed independently of their original data.
 
@@ -26,7 +26,7 @@ Consequently, controlling access to the original records is insufficient if deri
 
 Hence, a main challenge is to ensure that privacy policies, authorization conditions, and data provenance remain associated with information as it evolves through successive computational operations.
 
-### Patient authorization at scale
+### 2. Patient authorization at scale
 
 Patients should be able to decide how their personal health information is used. However, requiring explicit approval for every access request, computation, or disclosure is impractical.
 
@@ -34,7 +34,7 @@ Moreover, patient preferences are not always static. Individuals may approve cer
 
 The challenge is to provide adaptive authorization that learns individual preferences and reduces unnecessary intervention while preserving the patient's ultimate authority.
 
-### Cumulative and recipient-dependent privacy exposure
+### 3. Cumulative and recipient-dependent privacy exposure
 
 A disclosure that appears harmless in isolation may become sensitive when combined with previously disclosed information.
 
@@ -44,7 +44,7 @@ The resulting exposure depends not only on the information being released but al
 
 Hence, TwinSeal investigates privacy exposure as a cumulative and recipient-dependent phenomenon instead of treating every disclosure as an independent event.
 
-### Verifiable privacy enforcement
+### 4. Verifiable privacy enforcement
 
 Patients need more than a statement that their information is protected. They should be able to inspect which operations were authorized, what information was processed or disclosed, under which conditions, and how those actions affected their privacy exposure.
 
@@ -54,7 +54,7 @@ This introduces an additional challenge: providing verifiable evidence of author
 
 TwinSeal investigates four complementary mechanisms that support patient-controlled privacy throughout the lifetime of a personal digital health twin.
 
-### Patient-Bound Privacy Capsules
+### 1. Patient-Bound Privacy Capsules
 
 **Main idea:** Privacy and authorization obligations should follow health information, including its derived results.
 
@@ -79,7 +79,7 @@ TwinSeal will investigate how these obligations can be propagated, combined, and
 
 This mechanism aims to address an important limitation of conventional access control: protecting the original data does not necessarily protect the information that can be derived from them.
 
-### Patient-Guided Adaptive AI Authorization Agent
+### 2. Patient-Guided Adaptive AI Authorization Agent
 
 **Main idea:** An intelligent agent should represent the patient's privacy preferences without becoming an independent authority over the patient's information.
 
@@ -97,7 +97,7 @@ However, adaptation must never override the patient's authority. The agent will 
 
 TwinSeal will investigate how an adaptive agent can reduce the burden of repetitive authorization decisions while preserving patient control, transparency, and the ability to revise or revoke delegated permissions.
 
-### Recipient-Aware Privacy Exposure Engine
+### 3. Recipient-Aware Privacy Exposure Engine
 
 **Main idea:** Privacy risk depends on what a particular receiver can infer from a new disclosure, taking into consideration everything that the recipient already knows or has received.
 
@@ -121,7 +121,7 @@ The estimated exposure will be compared against patient-defined privacy constrai
 
 TwinSeal aims to investigate how privacy exposure evolves for an individual over time, taking into account not only what is disclosed but also to whom it is disclosed and what the recipient may infer by combining successive releases.
 
-### Verifiable Execution and Disclosure Evidence
+### 4. Verifiable Execution and Disclosure Evidence
 
 **Main idea:** Patients should be able to verify how their information was used, not only trust that access policies were respected.
 
