@@ -308,15 +308,15 @@ The long-term vision is: personal health intelligence should evolve with the ind
 
 ## Scope and Research Boundaries
 
-TwinSeal focuses primarily on privacy during computation and information sharing, supported by cryptographic provenance and authorization mechanisms associated with data storage and derivation.
+TwinSeal focuses mainly on privacy during computation and information sharing, supported by cryptographic provenance and authorization mechanisms associated with data storage and derivation.
 
-The project is not intended to develop a new medical foundation model, replace healthcare providers, or build a complete commercial digital health twin platform. It focuses on the privacy governance mechanisms needed to make existing and future personal health twins more trustworthy.
+The project is not intended to develop a new medical foundation model, replace healthcare providers, or build a complete digital health twin platform. It focuses on the privacy governance mechanisms needed to make existing and future personal health twins more trustworthy.
 
-The research will prioritize individual-level privacy rather than institutional or cohort-level data governance. Its experimental design will use public and synthetic data so that the main prototype and results can be independently reproduced.
+The research will prioritize individual-level privacy, not institutional or cohort-level data governance. Its experimental design will use public and synthetic data so that the main prototype and results can be reproduced.
 
 The project will also distinguish between cryptographic integrity, authorization enforcement, and evidence completeness. These are related but different properties, and the framework will not claim that tamper-evident records alone prove that all operations have been recorded.
 
-The proposed framework will investigate measurable privacy protection under explicit threat-model assumptions rather than promise the elimination of all possible information leakage.
+The proposed framework will investigate measurable privacy protection under the explicit threat-model assumptions. Its aim is not to eliminate all possible information leakage.
 
 ## Data, Ethics, and Open Science
 
@@ -330,33 +330,19 @@ The project will follow open-science principles. The public repository will prov
 
 ## Open-Source Development and Reproducibility
 
-TwinSeal is intended to be developed as an open research artefact.
+TwinSeal is intended to be developed as an open research artefact. This repository will progressively include:
 
-The repository will progressively include:
+- Source code for the privacy capsule and provenance mechanisms
+- Authorization policies and patient preference models
+- The adaptive authorization agent
+- Recipient-aware privacy exposure estimation modules
+- Verifiable execution and disclosure evidence components
+- Synthetic health-twin data generators
+- Experimental configurations and evaluation scripts
+- Baselines, benchmarks, and ablation experiments
+- Installation instructions and reproducibility documentation.
 
-Source code for the privacy capsule and provenance mechanisms.
-
-Authorization policies and patient preference models.
-
-The adaptive authorization agent.
-
-Recipient-aware privacy exposure estimation modules.
-
-Verifiable execution and disclosure evidence components.
-
-Synthetic health-twin data generators.
-
-Experimental configurations and evaluation scripts.
-
-Baselines, benchmarks, and ablation experiments.
-
-Installation instructions and reproducibility documentation.
-
-The prototype will be designed to run on public or synthetic data without requiring access to identifiable patient records or proprietary healthcare infrastructure.
-
-AI-assisted development may be used for selected research and software-engineering tasks. All generated code and research outputs will be reviewed and validated by the research team.
-
-The repository will document dependencies, execution instructions, experimental assumptions, and applicable software and dataset licences. Publicly released artefacts will use an appropriate open-source licence.
+The prototype will be designed to run on public or synthetic data without requiring access to identifiable patient records or proprietary healthcare infrastructure. AI-assisted development may be used for selected research and software-engineering tasks. All generated code and research outputs will be reviewed and validated by the research team. This repository will document dependencies, execution instructions, experimental assumptions, and applicable software and dataset licences. Publicly released artefacts will use an appropriate open-source licence.
 
 ## Project Status
 
