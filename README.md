@@ -73,7 +73,7 @@ TwinSeal introduces the concept of Patient-Bound Privacy Capsules: cryptographic
 - Authorization validity and expiry conditions
 - Data provenance and links to the source information
 - The derivation relationships connecting original data to inference results
-- The relevant privacy exposure and disclosure state
+- The relevant privacy exposure and disclosure state.
 
 The capsule does not contain the health information. It accompanies and securely references the information while preserving its associated authorization and provenance metadata.
 
@@ -95,7 +95,7 @@ TwinSeal introduces a Patient-Guided Adaptive Authorization Agent (PGAAA) to ass
 - Previously established privacy preferences
 - The purposes and contexts of previous requests
 - The privacy consequences of earlier disclosures
-- Changes in the patient's authorization decisions over time
+- Changes in the patient's authorization decisions over time.
 
 When a new request is received, the agent will consider its context, including the requester, intended purpose, requested data, computational operation, AI model, generated output, receiver's context, and relevant privacy exposure history. Based on this information, it will determine whether the request falls within the patient's established preferences and delegated authorization boundaries. The agent will be able to handle familiar and low-risk recurring requests autonomously within strictly defined limits. Novel, ambiguous, sensitive, or potentially high-risk requests will be escalated to the patient for explicit consideration.
 
@@ -115,7 +115,7 @@ TwinSeal introduces a recipient-aware privacy exposure engine to estimate the ad
 - Information revealed through combinations of individually less-sensitive attributes
 - Derived health predictions, risk scores, and other computational outputs
 - AI-generated summaries, explanations, and textual descriptions
-- The additional information that can be inferred from a new release
+- The additional information that can be inferred from a new release.
 
 For example, disclosing a patient's activity statistics may appear relatively harmless. However, when combined with previously shared physiological measurements and health predictions, the information may allow a recipient to infer sensitive health conditions. 
 
@@ -138,7 +138,7 @@ TwinSeal will investigate mechanisms for generating verifiable evidence associat
 - Which authorization permitted the operation
 - Which derived results were generated
 - Whether information was disclosed and to which receiver
-- How the operation affected the patient's privacy exposure state
+- How the operation affected the patient's privacy exposure state.
 
 The evidence will maintain links to the relevant privacy capsules and authorization decisions, allowing patients to trace information flows across successive operations. Tamper-evident records alone are not sufficient to demonstrate that all relevant operations have been recorded. Hence, TwinSeal will also investigate mechanisms for strengthening evidence completeness, potentially via an independently verifiable execution reference mechanism and externally witnessed log checkpoints. The objective is to make authorization, execution, and disclosure histories independently inspectable and verifiable, while identifying the trust assumptions and limitations of the proposed mechanisms.
 
@@ -160,91 +160,82 @@ These contributions are intended to move digital health twin privacy beyond isol
 
 ## Research Questions and Hypotheses
 
-The project is guided by the following overarching research question:
+The following main research question guides the project:
 
-How can digital health twins provide patient-controlled, adaptive, and verifiable privacy throughout the lifetime of personal health data, from storage and computation to derived results and information sharing?
+**How can digital health twins provide patient-controlled, adaptive, and verifiable privacy throughout the lifetime of personal health data, from storage and computation to derived results and information sharing?**
 
-The research will investigate the following questions:
+The research will investigate the following five subjects:
 
-RQ1 – Privacy inheritance: How can patient-defined authorization and privacy obligations be cryptographically associated with original health data and propagated to derived results across successive computational operations?
+**RQ1 – Privacy inheritance:** How can patient-defined authorization and privacy obligations be cryptographically associated with original health data and propagated to derived results across successive computational operations?
 
-RQ2 – Adaptive authorization: To what extent can an AI agent learn individual privacy preferences and reduce repetitive authorization decisions without exceeding patient-defined delegation boundaries?
+**RQ2 – Adaptive authorization:** To what extent can an AI agent learn individual privacy preferences and reduce repetitive authorization decisions without exceeding patient-defined delegation boundaries?
 
-RQ3 – Cumulative exposure: How accurately can recipient-aware exposure estimation identify the additional sensitive information inferable from successive and correlated health-data disclosures?
+**RQ3 – Cumulative exposure:** How accurately can recipient-aware exposure estimation identify the additional sensitive information inferable from successive and correlated health-data disclosures?
 
-RQ4 – Verifiability: How can patients independently inspect and verify authorized operations and disclosures, and what mechanisms are needed to strengthen the completeness of the evidence?
+**RQ4 – Verifiability:** How can patients independently inspect and verify authorized operations and disclosures, and what mechanisms are needed to strengthen the completeness of the evidence?
 
-RQ5 – Privacy–utility trade-off: How do increasingly restrictive privacy policies affect analytical accuracy, data availability, and the usefulness of personalized health insights?
+**RQ5 – Privacy–utility trade-off:** How do restrictive privacy policies affect analytical accuracy, data availability, and the usefulness of personalized health insights?
 
 The central hypothesis is that integrating these mechanisms can reduce unauthorized or excessive information exposure while maintaining useful personalized health intelligence and meaningful patient control.
 
-6. Threat Model and Privacy Objectives
+## Threat Model and Privacy Objectives
 
 TwinSeal focuses on protecting an individual's personal health information throughout its lifecycle, including original records, computational inputs, derived results, and disclosed information.
 
-6.1 Adversaries and threats
+### 1. Adversaries and threats
 
 The research considers the following threats:
 
-Unauthorized data access: Applications, users, or services attempt to access health information without valid patient authorization.
+- **Unauthorized data access:** Applications, users, or services attempting to access health information without valid patient authorization.
+- **Over-privileged or compromised authorization agents:** An agent may make inappropriate decisions, be manipulated by malicious requests, or attempt to operate beyond the authority delegated by the patient.
+- **Unauthorized reuse of derived information:** A recipient may reuse a prediction, summary, or other derived result in ways that violate the authorization conditions associated with its source information.
+- **Cumulative inference attacks:** A recipient may combine multiple disclosures, correlated attributes, derived predictions, or AI-generated explanations to infer sensitive or private information.
+- **Incomplete or manipulated evidence:** Adversaries modifying or deleting system records to conceal unauthorized activities leading to wrong information being presented to the patient.
 
-Over-privileged or compromised authorization agents: An agent may make inappropriate decisions, be manipulated by malicious requests, or attempt to operate beyond the authority delegated by the patient.
-
-Unauthorized reuse of derived information: A recipient may reuse a prediction, summary, or other derived result in ways that violate the authorization conditions associated with its source information.
-
-Cumulative inference attacks: A recipient may combine multiple disclosures, correlated attributes, derived predictions, or AI-generated explanations to infer sensitive information that was not explicitly disclosed.
-
-Incomplete or manipulated evidence: Relevant operations or disclosures may be omitted, altered, or misrepresented in the records presented to the patient.
-
-6.2 Privacy objectives
+### 2. Privacy objectives
 
 TwinSeal aims to investigate mechanisms supporting:
 
-Patient-defined authorization and delegation.
-
-Provenance and privacy-obligation preservation.
-
-Restriction of unauthorized operations and reuse.
-
-Awareness of cumulative and recipient-dependent information exposure.
-
-Verifiable evidence of authorized operations and disclosures.
-
-Patient visibility and control over evolving privacy decisions.
+- Patient-defined authorization and delegation
+- Provenance and privacy-obligation preservation
+- Restriction of unauthorized operations and reuse
+- Awareness of cumulative and recipient-dependent information exposure
+- Verifiable evidence of authorized operations and disclosures
+- Patient visibility and control over evolving privacy decisions.
 
 TwinSeal does not assume that all information leakage can be eliminated. Instead, it investigates how exposure can be estimated, constrained by patient-defined policies, and made more transparent and verifiable.
 
-The threat model and resulting guarantees will explicitly identify trust assumptions, including the capabilities and limitations of computational services, enforcement mechanisms, and recipients.
+The threat model and resulting guarantees will identify the trust assumptions, including the capabilities and limitations of computational services, enforcement mechanisms, and recipients.
 
-7. Methodology and Research Plan
+## Methodology and Research Plan
 
 The project will follow an iterative design, implementation, and experimental evaluation methodology.
 
-Stage 1 – Privacy model and policy foundations
+### Stage 1 – Privacy model and policy foundations
 
 Define the individual health-twin lifecycle, relevant actors, adversarial capabilities, authorization policies, privacy constraints, and data-derivation relationships. Formalize the information and authorization properties that the proposed mechanisms should preserve.
 
-Stage 2 – Privacy capsules and authorization inheritance
+### Stage 2 – Privacy capsules and authorization inheritance
 
 Develop the cryptographic representation of patient-bound privacy capsules. Investigate how source provenance, permitted purposes, recipients, and authorization conditions can be associated with derived information and propagated through successive operations.
 
-Stage 3 – Adaptive authorization agent
+### Stage 3 – Adaptive authorization agent
 
 Develop the patient-guided authorization agent and its preference-learning mechanism. Investigate request interpretation, recurring-request classification, bounded autonomous decisions, escalation policies, and the enforcement of hard patient-defined constraints.
 
-Stage 4 – Recipient-aware exposure estimation
+### Stage 4 – Recipient-aware exposure estimation
 
 Develop the privacy exposure engine and investigate suitable information-theoretic and inference-based approaches. Model recipient knowledge and successive disclosures to estimate marginal and cumulative exposure.
 
-Stage 5 – Verifiable evidence and integrated prototype
+### Stage 5 – Verifiable evidence and integrated prototype
 
-Integrate the mechanisms into a runnable TwinSeal prototype. Generate evidence linking authorization decisions, computational operations, derived results, and disclosures. Investigate mechanisms for detecting or preventing omissions in the evidence.
+Integrate the mechanisms into a runnable TwinSeal prototype. Generate evidence linking authorization decisions, computational operations, derived results, and disclosures. Investigate mechanisms for detecting or preventing errors and omissions in the evidence.
 
-Stage 6 – Experimental validation
+### Stage 6 – Experimental validation
 
 Evaluate the integrated framework against relevant baselines using controlled privacy attacks, longitudinal disclosure scenarios, and personalized health-twin workloads. Analyze privacy protection, patient intervention requirements, verification properties, computational overhead, and analytical utility.
 
-8. Experimental Evaluation
+## Experimental Evaluation
 
 TwinSeal will be evaluated using synthetic longitudinal health-twin profiles and suitable publicly available datasets. Synthetic data will be particularly important for constructing controlled patient profiles, correlated health attributes, recipient knowledge states, and disclosure histories.
 
