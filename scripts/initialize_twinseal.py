@@ -3,10 +3,14 @@
 TwinSeal - Project Initialization
 ==================================
 
-This script provides the initial executable entry point for the TwinSeal research prototype. It verifies the project structure, initializes basic configuration, and reports the planned research components.
+This script provides the initial executable entry point for the 
+TwinSeal research prototype. It verifies the project structure, 
+initializes basic configuration, and reports the planned research 
+components.
 
 Project:
-    TwinSeal: Patient-Guided Adaptive Authorization and Verifiable Privacy Exposure Accounting for Digital Health Twins
+    TwinSeal: Patient-Guided Adaptive Authorization and Verifiable 
+    Privacy Exposure Accounting for Digital Health Twins
 """
 
 from pathlib import Path
