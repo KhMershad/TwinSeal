@@ -237,113 +237,76 @@ Evaluate the integrated framework against relevant baselines using controlled pr
 
 ## Experimental Evaluation
 
-TwinSeal will be evaluated using synthetic longitudinal health-twin profiles and suitable publicly available datasets. Synthetic data will be particularly important for constructing controlled patient profiles, correlated health attributes, recipient knowledge states, and disclosure histories.
+TwinSeal will be evaluated using synthetic longitudinal health-twin profiles and suitable publicly available datasets. Synthetic data will be important for constructing controlled patient profiles, correlated health attributes, recipient knowledge states, and disclosure histories. The evaluation will compare TwinSeal with conventional access-control mechanisms, audit-log approaches, and privacy-accounting baselines. Where appropriate, individual mechanisms will also be evaluated through ablation experiments to identify their respective contributions.
 
-The evaluation will compare TwinSeal with conventional access-control mechanisms, audit-log approaches, and privacy-accounting baselines. Where appropriate, individual mechanisms will also be evaluated through ablation experiments to identify their respective contributions.
+### Privacy and authorization evaluation
 
-8.1 Privacy and authorization evaluation
+The following will be evaluated:
 
-Evaluate:
+- Out-of-policy authorization decisions
+- Unauthorized or excessive access attempts
+- Correct enforcement of patient-defined constraints
+- Adaptive authorization accuracy
+- Escalation of unfamiliar or sensitive requests
+- Resistance to attempts to manipulate or exceed delegated authority.
 
-Out-of-policy authorization decisions.
+### Privacy exposure evaluation
 
-Unauthorized or excessive access attempts.
+The following will be evaluated:
 
-Correct enforcement of patient-defined constraints.
+- Success rates of attribute-inference and reconstruction attacks
+- Accuracy and calibration of exposure estimates
+- Detection of additional information revealed by successive disclosures
+- Effects of recipient prior knowledge and correlated attributes
+- Exposure arising from derived predictions and AI-generated textual outputs.
 
-Adaptive authorization accuracy.
+### Verifiability evaluation
 
-Escalation of unfamiliar or sensitive requests.
+The following will be evaluated:
 
-Resistance to attempts to manipulate or exceed delegated authority.
+- Verification of authorization and operation evidence
+- Consistency of provenance and derivation links
+- Detection of altered or omitted evidence under the defined threat model
+- Verification overhead and evidence-generation costs.
 
-8.2 Privacy exposure evaluation
+### Patient control and utility evaluation
 
-Evaluate:
+The following will be evaluated:
 
-Success rates of attribute-inference and reconstruction attacks.
+- Percentage of authorization requests requiring explicit patient intervention
+- Accuracy of the agent's preference adaptation
+- Frequency of inappropriate autonomous decisions
+- False blocking of legitimate operations
+- Analytical accuracy and usefulness of health-twin outputs under different privacy policies.
 
-Accuracy and calibration of exposure estimates.
+### Privacy–utility trade-off
 
-Detection of additional information revealed by successive disclosures.
+A central evaluation objective is to establish whether stronger privacy protection comes at the expense of useful health intelligence. The experiments will investigate how different patient-defined authorization and exposure constraints affect data availability, analytical accuracy, personalization, and the ability to generate useful health insights. Rather than assuming that privacy can be maximized without consequences, TwinSeal will characterize the trade-offs and identify conditions under which patient-controlled privacy can be maintained without unnecessarily restricting legitimate health-twin functionality.
 
-Effects of recipient prior knowledge and correlated attributes.
-
-Exposure arising from derived predictions and AI-generated textual outputs.
-
-8.3 Verifiability evaluation
-
-Evaluate:
-
-Verification of authorization and operation evidence.
-
-Consistency of provenance and derivation links.
-
-Detection of altered or omitted evidence under the defined threat model.
-
-Verification overhead and evidence-generation costs.
-
-8.4 Patient control and utility evaluation
-
-Evaluate:
-
-Number of authorization requests requiring explicit patient intervention.
-
-Accuracy of the agent's preference adaptation.
-
-Frequency of inappropriate autonomous decisions.
-
-False blocking of legitimate operations.
-
-Analytical accuracy and usefulness of health-twin outputs under different privacy policies.
-
-8.5 Privacy–utility trade-off
-
-A central evaluation objective is to establish whether stronger privacy protection comes at the expense of useful health intelligence.
-
-The experiments will investigate how different patient-defined authorization and exposure constraints affect data availability, analytical accuracy, personalization, and the ability to generate useful health insights.
-
-Rather than assuming that privacy can be maximized without consequences, TwinSeal will characterize the trade-offs and identify conditions under which patient-controlled privacy can be maintained without unnecessarily restricting legitimate health-twin functionality.
-
-9. Data, Ethics, and Open Science
-
-The project will use a combination of:
-
-Publicly available health-related datasets.
-
-Appropriately licensed datasets, if additional data are required.
-
-Synthetic longitudinal health-twin profiles generated for controlled experimentation.
-
-Synthetic profiles will model realistic health attributes, correlations, derived predictions, and successive disclosures. They will support reproducible privacy and inference experiments without requiring identifiable patient records.
-
-All datasets will be selected based on documented provenance, licensing conditions, and suitability for the intended research. Restricted datasets will be securely stored and accessed only by authorized project members. The project will minimize the use of identifiable personal information.
-
-The research protocol will be submitted to the Lebanese American University Institutional Review Board (LAU IRB) before any research activity involving human participants or identifiable personal health data begins. Such activities will proceed only after the required ethical approval or determination has been obtained.
-
-The project will follow open-science principles. The public repository will provide the prototype, experimental scripts, configuration files, and documentation needed to reproduce the main experiments using synthetic and openly available data, subject to applicable licensing and ethical restrictions.
-
-10. Expected Outcomes
+## Expected Outcomes
 
 The expected outcomes of TwinSeal include:
 
-A conceptual and technical framework for patient-controlled, adaptive, and verifiable privacy in personal digital health twins.
+1. A conceptual and technical framework for patient-controlled, adaptive, and verifiable privacy in personal digital health twins
+2. A prototype implementation of patient-bound privacy capsules and privacy-obligation inheritance
+3. A patient-guided adaptive authorization agent with bounded delegation and preference learning
+4. A recipient-aware privacy exposure engine for estimating marginal and cumulative information leakage
+5. A verifiable evidence mechanism for inspecting authorization, computation, and disclosure histories
+6. A reproducible experimental environment based on synthetic and public health-related data
+7. An empirical assessment of privacy protection, verification, patient intervention burden, computational overhead, and privacy–utility trade-offs
+8. Open-source software and research publications documenting the framework and experimental findings.
 
-A prototype implementation of patient-bound privacy capsules and privacy-obligation inheritance.
+## Broader Impact
 
-A patient-guided adaptive authorization agent with bounded delegation and preference learning.
+Digital health twins are expected to become increasingly important in personalized healthcare, continuous health monitoring, and AI-supported medical decision-making. However, their long-term adoption depends not only on the accuracy of their predictions but also on individuals' ability to understand and control how their personal information is used.
 
-A recipient-aware privacy exposure engine for estimating marginal and cumulative information leakage.
+TwinSeal investigates a privacy model in which patients are not simply data owners granting isolated permissions. Instead, they become active participants in continuously governing the use, transformation, and disclosure of their personal health information.
 
-A verifiable evidence mechanism for inspecting authorization, computation, and disclosure histories.
+By combining adaptive authorization, privacy-obligation inheritance, recipient-aware exposure accounting, and verifiable evidence, TwinSeal aims to contribute toward a new generation of privacy-aware digital health twins in which personalization and individual privacy can be considered together.
 
-A reproducible experimental environment based on synthetic and public health-related data.
+The long-term vision is: personal health intelligence should evolve with the individual, while privacy protection and patient authority evolve with it.
 
-An empirical assessment of privacy protection, verification, patient intervention burden, computational overhead, and privacy–utility trade-offs.
-
-Open-source software and research publications documenting the framework and experimental findings.
-
-11. Scope and Research Boundaries
+## Scope and Research Boundaries
 
 TwinSeal focuses primarily on privacy during computation and information sharing, supported by cryptographic provenance and authorization mechanisms associated with data storage and derivation.
 
@@ -355,41 +318,17 @@ The project will also distinguish between cryptographic integrity, authorization
 
 The proposed framework will investigate measurable privacy protection under explicit threat-model assumptions rather than promise the elimination of all possible information leakage.
 
-12. Project Roadmap
+## Data, Ethics, and Open Science
 
-The proposed project duration is 12 months.
+The project will use a combination of publicly available health-related datasets and appropriately licensed datasets if additional data are required. In addition, synthetic longitudinal health-twin profiles will be generated for controlled experimentation. Synthetic profiles will model realistic health attributes, correlations, derived predictions, and successive disclosures. They will support reproducible privacy and inference experiments without requiring identifiable patient records.
 
-Period
+All datasets will be selected based on documented provenance, licensing conditions, and suitability for the intended research. Restricted datasets will be securely stored and accessed only by authorized project members. The project will minimize the use of identifiable personal information. 
 
-Main activities
+An IRB application will be submitted to the LAU Institutional Review Board before any research activity involving human participants or identifiable personal health data begins. Such activities will proceed only after the required ethical approval has been obtained.
 
-Months 1–2
+The project will follow open-science principles. The public repository will provide the prototype, experimental scripts, configuration files, and documentation needed to reproduce the main experiments using synthetic and openly available data, subject to applicable licensing and ethical restrictions.
 
-Threat model, privacy requirements, policy foundations, dataset preparation, and baseline definition
-
-Months 3–4
-
-Privacy capsules, cryptographic provenance, and authorization inheritance
-
-Months 5–6
-
-Patient-guided adaptive authorization agent and bounded delegation
-
-Months 7–8
-
-Recipient-aware exposure estimation and inference experiments
-
-Months 9–10
-
-Verifiable evidence mechanisms and integration of the prototype
-
-Months 11–12
-
-Experimental evaluation, reproducibility, documentation, and research dissemination
-
-The implementation will be iterative, allowing findings from individual mechanisms to inform the integrated framework.
-
-13. Open-Source Development and Reproducibility
+## Open-Source Development and Reproducibility
 
 TwinSeal is intended to be developed as an open research artefact.
 
@@ -419,18 +358,7 @@ AI-assisted development may be used for selected research and software-engineeri
 
 The repository will document dependencies, execution instructions, experimental assumptions, and applicable software and dataset licences. Publicly released artefacts will use an appropriate open-source licence.
 
-14. Broader Impact
+## Project Status
 
-Digital health twins are expected to become increasingly important in personalized healthcare, continuous health monitoring, and AI-supported medical decision-making. However, their long-term adoption depends not only on the accuracy of their predictions but also on individuals' ability to understand and control how their personal information is used.
+TwinSeal is a proposed research project under development. The concepts, mechanisms, and evaluation objectives described in this repository define the intended research direction. Specific technical designs, algorithms, implementation choices, and experimental findings will be refined and documented as the research progresses. No experimental results or performance guarantees are claimed at this stage.
 
-TwinSeal investigates a privacy model in which patients are not merely data owners granting isolated permissions. Instead, they become active participants in continuously governing the use, transformation, and disclosure of their personal health information.
-
-By combining adaptive authorization, privacy-obligation inheritance, recipient-aware exposure accounting, and verifiable evidence, TwinSeal aims to contribute toward a new generation of privacy-aware digital health twins in which personalization and individual privacy can be considered together.
-
-The long-term vision is simple: personal health intelligence should evolve with the individual, while privacy protection and patient authority evolve with it.
-
-15. Project Status
-
-TwinSeal is a proposed research project under development. The concepts, mechanisms, and evaluation objectives described in this repository define the intended research direction. Specific technical designs, algorithms, implementation choices, and experimental findings will be refined and documented as the research progresses.
-
-No experimental results or performance guarantees are claimed at this stage.
