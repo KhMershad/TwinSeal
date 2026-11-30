@@ -1,0 +1,32 @@
+{
+    "project": {
+        "name": "TwinSeal",
+        "version": "0.1.0",
+        "environment": "development"
+    },
+    "data": {
+        "mode": "synthetic",
+        "allow_real_patient_data": false
+    },
+    "logging": {
+        "level": "INFO"
+    },
+    "research_components": {
+        "privacy_capsules": {
+            "enabled": false,
+            "status": "Planned"
+        },
+        "adaptive_authorization": {
+            "enabled": false,
+            "status": "Planned"
+        },
+        "privacy_exposure": {
+            "enabled": false,
+            "status": "Planned"
+        },
+        "verifiable_evidence": {
+            "enabled": false,
+            "status": "Planned"
+        }
+    }
+}
